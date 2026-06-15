@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luvia tela</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#1a1a1a;--white:#fff;--gray-bg:#f5f5f3;--gray-mid:#e0e0e0;
+  --gray-text:#767676;--yellow:#ffd700;--yellow-dark:#d4a800;
+  --blue-info:#1a5fa8;--border:1px solid #e0e0e0;
+  --font:'Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+body{font-family:var(--font);color:var(--black);background:var(--white);font-size:14px;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--font);cursor:pointer}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--black);color:var(--white);text-align:center;font-size:12px;padding:9px 16px;letter-spacing:.04em}
+.topbar a{color:var(--yellow);margin-left:5px;font-weight:700;text-decoration:underline}
+
+/* ── HEADER ── */
+header{border-bottom:var(--border);padding:0 32px;position:sticky;top:0;background:var(--white);z-index:200}
+.header-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px;gap:24px}
+.logo{font-size:22px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;flex-shrink:0}
+.logo span{font-weight:300}
+.search-wrap{flex:1;max-width:460px}
+.search-bar{display:flex;border:1px solid var(--gray-mid);border-radius:2px;overflow:hidden;background:var(--gray-bg)}
+.search-bar input{flex:1;border:none;outline:none;padding:9px 14px;font-size:13px;background:transparent}
+.search-bar input::placeholder{color:var(--gray-text)}
+.search-bar button{background:none;border:none;padding:0 14px;font-size:15px;color:var(--gray-text)}
+.header-icons{display:flex;gap:20px;align-items:center;flex-shrink:0}
+.header-icons a{position:relative;font-size:19px}
+.cart-badge{position:absolute;top:-6px;right:-8px;background:var(--yellow);color:var(--black);font-size:9px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+
+/* ── NAV ── */
+nav{border-bottom:var(--border)}
+.nav-inner{max-width:1300px;margin:0 auto;padding:0 32px;display:flex;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+nav a{padding:13px 15px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;display:block;transition:border-color .15s}
+nav a:hover{border-bottom-color:var(--black)}
+
+/* ── PAGE LAYOUT ── */
+.page{max-width:1300px;margin:0 auto;padding:36px 32px 64px;display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start}
+
+/* ── BAG SECTION ── */
+.bag-title{display:flex;align-items:baseline;gap:12px;margin-bottom:28px}
+.bag-title h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.bag-count{font-size:13px;color:var(--gray-text)}
+
+/* ── BAG ITEM ── */
+.bag-item{border:var(--border);padding:20px;display:flex;gap:20px;position:relative;margin-bottom:0}
+.item-img{width:110px;height:130px;background:var(--gray-bg);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:60px}
+.item-img img{width:100%;height:100%;object-fit:cover}
+.item-details{flex:1;min-width:0}
+.item-brand{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.item-name{font-size:13px;color:var(--gray-text);line-height:1.4;margin-bottom:10px}
+.item-price{font-size:16px;font-weight:700;margin-bottom:3px}
+.item-duties{font-size:11px;color:var(--gray-text);margin-bottom:14px}
+.item-qty-row{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.qty-label{font-size:12px;color:var(--gray-text)}
+.qty-select{padding:6px 28px 6px 10px;border:var(--border);background:var(--white);font-size:13px;font-family:var(--font);appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23767676'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;cursor:pointer;outline:none}
+.qty-select:focus{border-color:var(--black)}
+.stock-warn{font-size:12px;color:#c8440a;font-weight:500}
+.item-actions{display:flex;align-items:center;gap:16px;margin-top:4px}
+.wish-move{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--gray-text);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px;transition:color .15s}
+.wish-move:hover{color:var(--black)}
+.delete-btn{position:absolute;top:18px;right:18px;background:none;border:none;font-size:18px;cursor:pointer;color:var(--gray-text);line-height:1;transition:color .2s}
+.delete-btn:hover{color:var(--black)}
+
+.item-meta{display:flex;align-items:center;gap:16px;margin-top:10px;padding-top:10px;border-top:var(--border)}
+.meta-chip{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray-text)}
+.color-dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--gray-mid);flex-shrink:0}
+.edit-btn{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:12px;background:none;border:none;cursor:pointer;color:var(--gray-text);text-decoration:underline;text-underline-offset:3px;transition:color .15s}
+.edit-btn:hover{color:var(--black)}
+
+/* ── INFO ACCORDIONS ── */
+.info-accordions{margin-top:20px;border-top:var(--border)}
+.acc-item{border-bottom:var(--border)}
+.acc-hd{width:100%;display:flex;align-items:center;gap:12px;padding:16px 0;background:none;border:none;cursor:pointer;text-align:left}
+.acc-icon{font-size:18px;flex-shrink:0;width:24px;text-align:center}
+.acc-label{font-size:13px;font-weight:600;flex-shrink:0;min-width:80px}
+.acc-sub{font-size:13px;color:var(--gray-text);flex:1}
+.acc-arr{margin-left:auto;font-size:11px;color:var(--gray-text);transition:transform .25s}
+.acc-hd.open .acc-arr{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.acc-body.open{max-height:200px}
+.acc-body-inner{padding:0 0 16px 36px;font-size:13px;color:var(--gray-text);line-height:1.7}
+
+/* ── ORDER SUMMARY ── */
+.order-summary{background:var(--gray-bg);padding:24px;position:sticky;top:74px}
+.os-title{font-size:17px;font-weight:700;margin-bottom:20px;letter-spacing:-.01em}
+.os-info{background:#eaf2fb;border-left:3px solid var(--blue-info);padding:12px 14px;font-size:12px;line-height:1.6;margin-bottom:20px;color:#1a3a5c}
+.os-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:12px}
+.os-row .label{color:var(--gray-text)}
+.os-row .val{font-weight:500}
+.os-row .val.dash{color:var(--gray-text)}
+.promo-btn{background:none;border:none;font-size:13px;color:var(--gray-text);text-decoration:underline;cursor:pointer;padding:0;margin-bottom:16px;display:block;text-underline-offset:3px}
+.promo-btn:hover{color:var(--black)}
+.os-divider{border:none;border-top:var(--border);margin:4px 0 16px}
+.os-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.os-total-label{font-size:13px;color:var(--gray-text)}
+.os-total-val{font-size:18px;font-weight:700}
+.checkout-btn{width:100%;padding:16px;background:var(--yellow);border:none;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;margin-bottom:20px;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.checkout-btn:hover{background:var(--yellow-dark)}
+.checkout-btn.loading{pointer-events:none;opacity:.7}
+.payment-icons{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-bottom:8px}
+.pay-icon{padding:4px 8px;border:var(--border);border-radius:3px;font-size:11px;font-weight:700;background:var(--white);letter-spacing:.02em;color:var(--black)}
+.pay-icon.visa{color:#1a1f71}
+.pay-icon.mc{color:#eb001b}
+.pay-icon.pp{color:#003087}
+.pay-icon.amex{color:#2e77bc}
+.pay-icon.klarna{background:#ffb3c7;border-color:#ffb3c7;color:#17120e}
+.pay-icon.alipay{color:#1677ff}
+
+/* ── NEWSLETTER ── */
+.newsletter-section{background:var(--gray-bg);padding:48px 32px;margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.nl-title{font-size:20px;font-weight:700;margin-bottom:10px}
+.nl-desc{font-size:13px;color:var(--gray-text);line-height:1.6;margin-bottom:20px}
+.nl-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;background:var(--yellow);border:none;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.nl-btn:hover{background:var(--yellow-dark)}
+.social-row{display:flex;gap:18px;margin-top:18px;font-size:22px}
+.social-row a{color:var(--black);transition:opacity .2s}
+.social-row a:hover{opacity:.6}
+.app-title{font-size:18px;font-weight:700;margin-bottom:6px}
+.app-sub{font-size:13px;font-weight:600;margin-bottom:6px}
+.app-desc{font-size:13px;color:var(--gray-text);line-height:1.6;margin-bottom:16px}
+.qr-box{width:90px;height:90px;background:var(--black);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:40px}
+
+/* ── FOOTER ── */
+footer{border-top:var(--border);padding:40px 32px}
+.footer-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.footer-col h4{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.footer-col a{display:block;font-size:12px;color:var(--gray-text);margin-bottom:8px;transition:color .15s}
+.footer-col a:hover{color:var(--black)}
+.footer-bottom{max-width:1300px;margin:24px auto 0;padding-top:18px;border-top:var(--border);font-size:11px;color:var(--gray-text);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--black);color:var(--white);padding:14px 20px;font-size:13px;z-index:999;transform:translateY(20px);opacity:0;transition:all .3s;pointer-events:none;display:flex;align-items:center;gap:10px}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── PROMO EXPAND ── */
+.promo-expand{display:none;margin-bottom:16px}
+.promo-expand.open{display:flex;gap:8px}
+.promo-expand input{flex:1;border:var(--border);padding:9px 12px;font-size:13px;outline:none;font-family:var(--font)}
+.promo-expand input:focus{border-color:var(--black)}
+.promo-expand button{padding:9px 16px;background:var(--black);color:var(--white);border:none;font-size:13px;font-weight:600;cursor:pointer}
+
+/* ── EMPTY STATE ── */
+.empty-bag{text-align:center;padding:60px 20px;display:none}
+.empty-bag h2{font-size:20px;font-weight:700;margin-bottom:10px}
+.empty-bag p{font-size:14px;color:var(--gray-text);margin-bottom:24px}
+.empty-bag a{display:inline-block;padding:13px 28px;background:var(--black);color:var(--white);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .page{grid-template-columns:1fr;gap:32px}
+  .order-summary{position:static}
+  .newsletter-section{grid-template-columns:1fr;gap:24px}
+  .footer-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+  .page{padding:20px 16px 48px}
+  header{padding:0 16px}
+  .header-inner{height:54px}
+  .logo{font-size:18px}
+  .search-wrap{display:none}
+  .nav-inner{padding:0 16px}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .newsletter-section,.footer{padding-left:16px;padding-right:16px}
+  .item-img{width:86px;height:106px}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">✓ Item removed from bag</div>
+
+<!-- TOPBAR -->
+<div class="topbar">Enjoy free delivery for first 10 orders*<a href="#">Sign up</a></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">Luvia<span>Tela</span></a>
+    <div class="search-wrap">
+      <div class="search-bar">
+    
+        
+      </div>
+    </div>
+    <div class="header-icons">
+      <a href="#" title="Country">🇺🇸</a>
+      <a href="#" title="Account">👤</a>
+      <a href="#" title="Wishlist">🤍</a>
+      <a href="#" title="Bag" style="position:relative">
+        🛍️<span class="cart-badge" id="cartBadge">1</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#">New in</a><a href="#">Women</a>
+    <a href="#">Bags</a>
+    
+    
+    <a href="#">Shopping services</a>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- LEFT: BAG -->
+  <div>
+    <div class="bag-title">
+      <h1>Shopping bag</h1>
+      <span class="bag-count" id="bagCount">1 item</span>
+    </div>
+
+    <!-- BAG ITEMS -->
+    <div id="bagItems">
+      <div class="bag-item" id="item-1">
+        <div class="item-img">🧥</div>
+        <div class="item-details">
+          <div class="item-brand">A.PRESSE</div>
+          <div class="item-name">US Navy N-4 Deck Cotton Jacket</div>
+          <div class="item-price">$1,590.00</div>
+          <div class="item-duties">(Excludes $127.20 Duties)</div>
+          <div class="item-qty-row">
+            <span class="qty-label">Quantity</span>
+            <select class="qty-select" onchange="updateQty(this,'item-1')">
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+            </select>
+            <span class="stock-warn">Only 2 available</span>
+          </div>
+          <div class="item-actions">
+            <button class="wish-move" onclick="moveToWish('item-1')">🤍 Move to wishlist</button>
+          </div>
+          <div class="item-meta">
+            <span class="meta-chip">Size: M</span>
+            <span class="meta-chip">
+              <span class="color-dot" style="background:#a0a890"></span>
+              SAGE
+            </span>
+            <button class="edit-btn" onclick="alert('Edit item')">✏️ Edit</button>
+          </div>
+        </div>
+        <button class="delete-btn" onclick="removeItem('item-1')" aria-label="Remove item">🗑</button>
+      </div>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-bag" id="emptyBag">
+      <div style="font-size:64px;margin-bottom:16px">🛍️</div>
+      <h2>Your bag is empty</h2>
+      <p>Looks like you haven't added anything yet.</p>
+      <a href="#">Continue shopping</a>
+    </div>
+
+    <!-- INFO ACCORDIONS -->
+    <div class="info-accordions">
+      <div class="acc-item">
+        <button class="acc-hd" onclick="toggleAcc(this)">
+          <span class="acc-icon">⭐</span>
+          <span class="acc-label">Luvia tela</span>
+          <span class="acc-sub">Unlimited deliveries Global for $100.00 per year, UK for per year</span>
+          <span class="acc-arr">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">Join Selfridges+ for unlimited free deliveries worldwide. Enjoy exclusive member benefits including priority customer service and early access to sales for just $100 per year.</div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-hd" onclick="toggleAcc(this)">
+          <span class="acc-icon">🎁</span>
+          <span class="acc-label">Gifting</span>
+          <span class="acc-sub">Gift box and gift message for $5.00</span>
+          <span class="acc-arr">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">Add a luxury gift box and a personalised message for just $5.00. Perfect for birthdays, anniversaries, and special occasions.</div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-hd" onclick="toggleAcc(this)">
+          <span class="acc-icon">🚚</span>
+          <span class="acc-label">Delivery</span>
+          <span class="acc-sub">Complimentary Click and Collect and delivery from $6.95</span>
+          <span class="acc-arr">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">Free Click &amp; Collect from any Selfridges store. Standard delivery from $6.95, express delivery from $12.95. Next-day delivery available on orders placed before 9pm.</div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-hd" onclick="toggleAcc(this)">
+          <span class="acc-icon">↩️</span>
+          <span class="acc-label">Returns</span>
+          <span class="acc-sub">Complimentary returns</span>
+          <span class="acc-arr">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">Free returns within 28 days. Items must be unworn, unwashed and in original condition with all tags attached. Simply use the returns label included in your parcel.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: ORDER SUMMARY -->
+  <aside class="order-summary">
+    <h2 class="os-title">Order summary</h2>
+    <div class="os-info">The sales tax is calculated when you select your shipping address at checkout.</div>
+
+    <div class="os-row">
+      <span class="label">My bag (1 item)</span>
+      <span class="val" id="bagTotal">$1,590.00</span>
+    </div>
+    <div class="os-row">
+      <span class="label">Sales Tax <span style="display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--gray-mid);font-size:10px;cursor:help" title="Sales tax is calculated at checkout">?</span></span>
+      <span class="val dash">-</span>
+    </div>
+    <div class="os-row">
+      <span class="label">Import duties</span>
+      <span class="val">$127.20</span>
+    </div>
+
+    <button class="promo-btn" onclick="togglePromo()">Add promotional code</button>
+    <div class="promo-expand" id="promoExpand">
+      <input type="text" placeholder="Enter promo code" id="promoInput">
+      <button onclick="applyPromo()">Apply</button>
+    </div>
+
+    <hr class="os-divider">
+    <div class="os-total-row">
+      <span class="os-total-label">Total (excluding delivery):</span>
+      <span class="os-total-val" id="osTotal">$1,717.20</span>
+    </div>
+
+    <button class="checkout-btn" id="checkoutBtn" onclick="startCheckout(this)">
+      <span>🔒</span> Secure checkout
+    </button>
+
+    <div class="payment-icons">
+      <span class="pay-icon visa">VISA</span>
+    
+  
+      <span class="pay-icon pp">PayPal</span>
+      
+      <span class="pay-icon alipay">Alipay+</span>
+      <span class="pay-icon klarna">ApplePay</span>
+    </div>
+  </aside>
+</div>
+
+ 
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Customer Services</h4>
+      <a href="#">Contact us</a><a href="#">FAQs</a>
+      <a href="#">Returns and refunds</a><a href="#">Personal Shopping</a>
+    </div>
+ 
+    <div class="footer-col">
+      <h4>Our Stores</h4>
+      <a href="#">London</a><a href="#">Birmingham</a>
+      <a href="#">Manchester Trafford</a><a href="#">Manchester Exchange</a>
+    </div>
+    <div class="footer-col">
+      <h4>In Store</h4>
+      <a href="#">A-Z store services</a><a href="#">Restaurants</a>
+      <a href="#">Services</a><a href="#">Events</a>
+    </div>
+    <div class="footer-col">
+      <h4>About Us</h4>
+      <a href="#">Inspiration</a><a href="#">About Selfridges</a>
+      <a href="#">Careers</a><a href="#">Suppliers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Seasonal</h4>
+      <a href="#">Sale</a><a href="#">Father's Day</a>
+      <a href="#">Hampers</a><a href="#">Weddings</a>
+    </div>
+  </div>
+ 
+</footer>
+
+<script>
+let itemCount = 1;
+
+/* ── ACCORDION ── */
+function toggleAcc(hd) {
+  hd.classList.toggle('open');
+  const body = hd.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+/* ── REMOVE ITEM ── */
+function removeItem(id) {
+  const el = document.getElementById(id);
+  el.style.transition = 'all .35s ease';
+  el.style.opacity = '0';
+  el.style.transform = 'translateX(30px)';
+  el.style.maxHeight = el.offsetHeight + 'px';
+  setTimeout(() => {
+    el.style.maxHeight = '0';
+    el.style.padding = '0';
+    el.style.margin = '0';
+    el.style.overflow = 'hidden';
+  }, 300);
+  setTimeout(() => {
+    el.remove();
+    itemCount--;
+    updateCounts();
+    showToast('Item removed from bag');
+  }, 600);
+}
+
+/* ── MOVE TO WISHLIST ── */
+function moveToWish(id) {
+  const el = document.getElementById(id);
+  el.style.transition = 'all .35s ease';
+  el.style.opacity = '0';
+  el.style.transform = 'translateX(-30px)';
+  setTimeout(() => { el.remove(); itemCount--; updateCounts(); }, 350);
+  showToast('Moved to wishlist ❤️');
+}
+
+/* ── UPDATE COUNTS ── */
+function updateCounts() {
+  document.getElementById('cartBadge').textContent = itemCount;
+  document.getElementById('bagCount').textContent = itemCount === 0
+    ? '0 items' : itemCount + ' item' + (itemCount !== 1 ? 's' : '');
+  if (itemCount === 0) {
+    document.getElementById('emptyBag').style.display = 'block';
+    document.getElementById('bagTotal').textContent = '$0.00';
+    document.getElementById('osTotal').textContent = '$0.00';
+    document.querySelector('.os-row .val').textContent = '$0.00';
+  }
+}
+
+/* ── PROMO CODE ── */
+function togglePromo() {
+  const el = document.getElementById('promoExpand');
+  el.classList.toggle('open');
+  if (el.classList.contains('open')) document.getElementById('promoInput').focus();
+}
+function applyPromo() {
+  const code = document.getElementById('promoInput').value.trim();
+  if (!code) return;
+  showToast('Promo code "' + code + '" applied ✓');
+  document.getElementById('promoExpand').classList.remove('open');
+}
+
+/* ── CHECKOUT ── */
+function startCheckout(btn) {
+  btn.classList.add('loading');
+  btn.innerHTML = '<span style="display:inline-block;width:18px;height:18px;border:2px solid rgba(0,0,0,.3);border-top-color:#000;border-radius:50%;animation:spin .6s linear infinite"></span>';
+  setTimeout(() => {
+    btn.classList.remove('loading');
+    btn.innerHTML = '<span>🔒</span> Secure checkout';
+    showToast('Redirecting to checkout…');
+  }, 1800);
+}
+
+/* ── TOAST ── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+/* ── CSS SPIN KEYFRAME (for checkout spinner) ── */
+const styleEl = document.createElement('style');
+styleEl.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+document.head.appendChild(styleEl);
+</script>
+</body>
+</html>
